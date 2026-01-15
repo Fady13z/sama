@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>شركه نظافه سما بالرياض</title>
+    <meta name="description" content="سما للمنظفات بالرياض – شركة تنظيف فاخرة بخبرة 4 سنوات. نقدم خدمات تنظيف المنازل، الفلل، والسجاد بأحدث تقنيات البخار." />
+    <link rel="icon" type="image/png" href="icon\Screenshot 2026-01-14 114350.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-hover: #f1c40f;
+            --accent: #22c55e;
+            --dark: #020617;
+            --dark-soft: rgba(2, 6, 23, 0.85);
+            --card-bg: #0f172a;
+            --text-light: #f8fafc;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; scroll-behavior: smooth; }
+
+        body { background: var(--dark); color: var(--text-light); line-height:1.6; overflow-x: hidden; }
+
+        /* NAV */
+        nav {
+            position:fixed; top:0; width:100%; z-index:1000;
+            background: var(--dark-soft); backdrop-filter: blur(12px);
+            padding:15px 5%; display:flex; justify-content:space-between; align-items:center;
+            border-bottom:1px solid #1e293b;
+        }
+        nav h2 { color:var(--gold); font-weight:900; font-size: 1.8rem; }
+        .nav-links a { color:#fff; text-decoration:none; margin-right:25px; font-weight:600; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* HERO */
+        header {
+            position:relative; min-height:100vh;
+            display:flex; align-items:center; justify-content:center; text-align:center;
+            padding:20px;
+        }
+        .hero-video {
+            position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2;
+        }
+        .hero-overlay {
+            position:absolute; inset:0; background: rgba(0,0,0,0.7); z-index:-1;
+        }
+        .hero-content h1 { font-size: clamp(2.5rem, 8vw, 4rem); font-weight:900; color:var(--gold); margin-bottom:20px; }
+        .hero-content p { font-size: clamp(1.1rem, 4vw, 1.6rem); margin-bottom:40px; color: #cbd5e1; }
+
+        .btn {
+            display: inline-block; background:var(--accent); color:#fff; padding:18px 45px; border-radius:60px;
+            text-decoration:none; font-size:1.2rem; font-weight:800; transition:.3s; border: none; cursor: pointer;
+        }
+        .btn:hover { transform:scale(1.05); box-shadow:0 0 30px rgba(34,197,94,.5); }
+
+        /* SECTIONS */
+        section { padding:80px 5%; max-width:1300px; margin:auto; }
+        .section-title { text-align:center; margin-bottom:60px; }
+        .section-title h2 { font-size:2.5rem; font-weight:900; color:var(--gold); position: relative; display: inline-block; }
+        .section-title h2::after { content: ''; display: block; width: 50%; height: 3px; background: var(--accent); margin: 10px auto; }
+
+        /* BADGES */
+        .badges { display:flex; gap:15px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
+        .badge { border:1px solid var(--gold); padding:8px 20px; border-radius:40px; font-weight:600; font-size: 0.9rem; background: rgba(212,175,55,0.1); }
+
+        /* COUNTERS */
+        .counters { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:25px; }
+        .counter-box { background:var(--card-bg); border:1px solid #1e293b; padding:40px; border-radius:25px; text-align: center; }
+        .counter-box i { font-size: 2.5rem; color: var(--gold); margin-bottom: 15px; }
+        .counter-box h3 { font-size:2.8rem; color:#fff; margin-bottom: 5px; }
+
+        /* SERVICES */
+        .services { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px; }
+        .service-card {
+            background:var(--card-bg); border:1px solid #1e293b; padding:40px 30px; border-radius:25px;
+            text-align:center; transition:.4s;
+        }
+        .service-card i { font-size: 3rem; color: var(--gold); margin-bottom: 20px; }
+        .service-card h4 { font-size: 1.5rem; margin-bottom: 15px; color: var(--gold); }
+        .service-card:hover { transform:translateY(-10px); border-color: var(--gold); }
+
+        /* TESTIMONIALS */
+        .testimonials { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:25px; }
+        .testimonial {
+            background:var(--card-bg); padding:35px; border-radius:25px; position: relative;
+            border-right: 5px solid var(--gold);
+        }
+        .testimonial p { font-style: italic; margin-bottom: 15px; }
+        .testimonial span { color:var(--gold); font-weight:800; display: block; }
+
+        /* GALLERY ANIMATION */
+        .luxury-gallery { overflow:hidden; padding: 40px 0; }
+        .luxury-track { display:flex; gap:20px; width: calc(360px * 10); animation: scroll 30s linear infinite; }
+        .luxury-track img { width:340px; height:250px; object-fit:cover; border-radius:20px; filter: brightness(0.8); transition: 0.3s; }
+        .luxury-track img:hover { filter: brightness(1.1); transform: scale(1.02); }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(360px * 5)); }
+        }
+
+        /* FOOTER */
+        footer { background:#000; padding:60px 20px; text-align:center; border-top: 1px solid #1e293b; }
+        .footer-info { margin-bottom: 30px; }
+        .social-links { margin: 20px 0; font-size: 1.5rem; }
+        .social-links a { color: var(--gold); margin: 0 15px; text-decoration: none; }
+
+        .whatsapp-float {
+            
+            position:fixed; bottom:30px; left:30px; background:var(--accent); color:#fff;
+            width: 65px; height: 65px; border-radius:50%; display: flex; align-items: center; justify-content: center;
+            font-size: 30px; text-decoration:none; box-shadow:0 10px 30px rgba(34,197,94,0.4); z-index:1000;
+            transition: 0.3s;
+            
+        }
+        .social-float {
+    position: fixed;
+    bottom: 110px;
+    left: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 1000;
+        }
+        .social-float a {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 26px;
+    text-decoration: none;
+    box-shadow: 0 10px 25px rgba(0,0,0,.4);
+    transition: .3s;
+}
+
+.social-float a:hover {
+    transform: scale(1.1);
+}
+
+.social-float .facebook { background:#1877f2; }
+.social-float .tiktok { background:#000; }
+.social-float .snapchat { background:#fffc00; color:#000; }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        @media (max-width: 768px) {
+            nav h2 { font-size: 1.4rem; }
+            .nav-links { display: none; } /* يمكن إضافة قائمة همبرغر هنا لاحقاً */
+            section { padding: 60px 20px; }
+        }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CleaningService",
+  "name": "شركة سما للنظافة بالرياض",
+  "image": "https://YOUR-DOMAIN.com/icons/logo.png",
+  "telephone": "+966597917533",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "الرياض",
+    "addressCountry": "SA"
+  },
+  "areaServed": "Riyadh",
+  "url": "https://YOUR-DOMAIN.com"
+}
+</script>
+
+</head>
+<body>
+
+<nav>
+    <h2>سما</h2>
+    <div class="nav-links">
+        <a href="#services">خدماتنا</a>
+        <a href="#about">من نحن</a>
+        <a href="#clients">العملاء</a>
+        <a href="https://wa.me/966597917533" class="btn-small" style="color:var(--gold)">إتصل بنا</a>
+    </div>
+</nav>
+
+<header>
+    <video autoplay muted loop playsinline class="hero-video">
+        <source src="viideo\6197066-uhd_3840_2160_25fps.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div data-aos="zoom-in" class="hero-content">
+        <h1>شركه نظافه سما بالرياض</h1>
+        <p>الشركة الأولى بالرياض لتنظيف القصور والفلل بأحدث أنظمة التعقيم</p>
+        <a class="btn" href="https://wa.me/966597917533" target="_blank">
+            <i class="fab fa-whatsapp"></i> احجز موعدك الآن
+        </a>
+        <div class="badges">
+            <div class="badge"><i class="fas fa-check-circle"></i> مواد آمنة 100%</div>
+            <div class="badge"><i class="fas fa-user-shield"></i> عمالة مدربة</div>
+            <div class="badge"><i class="fas fa-magic"></i> ضمان الجودة</div>
+        </div>
+    </div>
+</header>
+
+<section id="about">
+    <div class="counters" data-aos="fade-up">
+        <div class="counter-box">
+            <i class="fas fa-history"></i>
+            <h3>4+</h3>
+            <p>سنوات خبرة</p>
+        </div>
+        <div class="counter-box">
+            <i class="fas fa-smile"></i>
+            <h3>1200+</h3>
+            <p>عميل سعيد</p>
+        </div>
+        <div class="counter-box">
+            <i class="fas fa-broom"></i>
+            <h3>2500+</h3>
+            <p>عملية تنظيف</p>
+        </div>
+        <div class="counter-box">
+            <i class="fas fa-star"></i>
+            <h3>100%</h3>
+            <p>رضا العملاء</p>
+        </div>
+    </div>
+</section>
+
+<section id="services">
+    <div class="section-title"><h2>خدماتنا المتميزة</h2></div>
+    <div class="services">
+        <div class="service-card" data-aos="fade-up">
+            <i class="fas fa-home"></i>
+            <h4>تنظيف منازل فاخر</h4>
+            <p>تنظيف شامل لكل زاوية بأجود المنظفات العالمية.</p>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+            <i class="fas fa-hotel"></i>
+            <h4>تنظيف فلل وقصور</h4>
+            <p>طاقم متخصص للمساحات الكبيرة والتعامل مع الأثاث الثمين.</p>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+            <i class="fas fa-couch"></i>
+            <h4>غسيل كنب وسجاد</h4>
+            <p>تقنية البخار الألمانية لإزالة أصعب البقع والروائح.</p>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+            <i class="fas fa-tint"></i>
+            <h4>تعقيم خزانات</h4>
+            <p>تنظيف وتعقيم الخزانات لضمان مياه صحية ونقية.</p>
+        </div>
+    </div>
+</section>
+
+<section id="clients">
+    <div class="section-title"><h2>نبذه عنا</h2></div>
+    <div class="testimonials">
+        <div class="testimonial" data-aos="fade-right">
+            <p>"رسالتنا
+تتمثل رسالتنا في تقديم خدمات نظافة وصيانة مبتكرة وعالية الجودة تساهم في تحسين بيئة حياة عملائنا بشكل مستدام وآمن.
+اخي صاحب العمل قبل البدء في تنظيف منزلك ابحث عن شركه ذات مصداقيه لها سمعه في مجال النظافه.
+ضع شروطك فأغلب الشركات لاتراعي في المواد المستخدمة الكيميائية ومادة الاسيد التي تسبب تلفيات في الرخام والارضيات والاستيل والمواد الصحيه.
+نحن نسعى لتحقيق أقصى درجات الرضا من خلال الاعتماد على فريق مدرب ومؤهل، واستخدام أحدث التقنيات والمواد الموثوقة، لتقديم حلول فعالة تلبي احتياجات كل عميل بكل احترافية واهتمام بالتفاصيل.
+نسعى لأن نكون الخيار الأول لعملائنا في تقديم خدمات نظافة وصيانة مبتكرة وآمنة، تساهم في جعل بيئاتهم أكثر نظافة وصحة."</p>
+        </div>
+        <div class="testimonial" data-aos="fade-right" data-aos-delay="100">
+            <p>"نبذه عنا
+تأسست شركتنا لتكون الرائدة في تقديم خدمات النظافة والصيانة المتكاملة بأعلى معايير الجودة والاحترافية. نحن نتميز بفريق عمل متخصص وأحدث المعدات والتقنيات التي تضمن تنفيذ المهام بكفاءة ودقة، مع التركيز على التفاصيل لتلبية احتياجات عملائنا على أكمل وجه.
+نحرص على استخدام مواد آمنة وصديقة للبيئة، ونوفر مجموعة متنوعة من الخدمات مثل جلي وتلميع الرخام، تنظيف المنازل والفيلل، غسيل الكنب بالبخار، تنظيف وتعقيم الخزانات، ومكافحة الحشرات والقوارض. 
+
+استخدام أحدث التقنيات لضمان تنظيف وتلميع الرخام بكفاءة.
+فريق عمل متخصص ومدرب في تنظيف وصيانة الرخام.
+مواد تنظيف آمنة وصديقة للبيئة للحفاظ على جودة الرخام.
+تقديم خدمات مخصصة تلبي احتياجات العملاء بدقة."</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="section-title"><h2>معرض أعمالنا</h2></div>
+    <div class="luxury-gallery">
+        <div class="luxury-track">
+            <img src="image\IMG-20260110-WA0003.jpg" alt="عمل 1">
+            <img src="image\IMG-20260110-WA0004.jpg" alt="عمل 2">
+            <img src="image\IMG-20260110-WA0005.jpg" alt="عمل 3">
+            <img src="image\IMG-20260110-WA0006.jpg" alt="عمل 4">
+            <img src="image\IMG-20260110-WA0008.jpg" alt="عمل 5">
+            <img src="image\IMG-20260110-WA0009.jpg" alt="عمل 1">
+            <img src="image\IMG-20260110-WA0010.jpg" alt="عمل 2">
+            <img src="image\IMG-20260110-WA0011.jpg" alt="عمل 3">
+            <img src="image\IMG-20260110-WA0001.jpg" alt="عمل 4">
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-info">
+        <h3>سما للنظافة بالرياض</h3>
+        <p>📍 نخدم كافة أحياء مدينة الرياض</p>
+        <p>📞 <a href="tel:+966597917533" style="color:#fff; text-decoration:none;">+966 59 791 7533</a></p>
+    </div>
+    <div class="social-links">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-snapchat"></i></a>
+    </div>
+    <p>© جميع الحقوق محفوظة - سما 2024</p>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/966597917533" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+<div class="social-float">
+    <a class="facebook" href="https://www.facebook.com/share/17gd2xY5oN/" target="_blank">
+        <i class="fab fa-facebook-f"></i>
+    </a>
+    <a class="tiktok" href="https://www.tiktok.com/@user9436181906924?_r=1&_t=ZS-9337B76CaH2" target="_blank">
+        <i class="fab fa-tiktok"></i>
+    </a>
+    <a class="snapchat" href="https://www.snapchat.com/add/tmr_slh2026?share_id=SLelvyfnDbc&locale=ar-EG" target="_blank">
+        <i class="fab fa-snapchat-ghost"></i>
+    </a>
+</div>
+
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init({ once:true, duration:1000 });
+</script>
+
+
+</body>
+</html>
