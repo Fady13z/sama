@@ -321,25 +321,61 @@
 
 <a class="whatsapp-float" href="https://wa.me/966597917533" target="_blank">
     <i class="fab fa-whatsapp"></i>
-</a>
 <div class="social-float">
     <a class="facebook" href="https://www.facebook.com/share/17gd2xY5oN/" target="_blank">
-        <i class="fab fa-facebook-f"></i>
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" />
     </a>
-    <a class="tiktok" href="https://www.tiktok.com/@user9436181906924?_r=1&_t=ZS-9337B76CaH2" target="_blank">
-        <i class="fab fa-tiktok"></i>
+    <a class="tiktok" href="https://www.tiktok.com/@user9436181906924" target="_blank">
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/tiktok.svg" />
     </a>
-    <a class="snapchat" href="https://www.snapchat.com/add/tmr_slh2026?share_id=SLelvyfnDbc&locale=ar-EG" target="_blank">
-        <i class="fab fa-snapchat-ghost"></i>
+    <a class="snapchat" href="https://www.snapchat.com/add/tmr_slh2026" target="_blank">
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/snapchat.svg" />
     </a>
 </div>
+
 
 
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>
     AOS.init({ once:true, duration:1000 });
 </script>
+<style>
+.social-float {
+    position: fixed !important;
+    bottom: 110px !important;
+    left: 30px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 15px !important;
+    z-index: 999999 !important;
+}
 
+.social-float a {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.social-float .facebook { background:#1877f2; }
+.social-float .tiktok { background:#000; }
+.social-float .snapchat { background:#fffc00; color:#000; }
+.social-float img {
+    width: 28px;
+    height: 28px;
+    filter: invert(1);
+}
+
+.social-float .snapchat img {
+    filter: invert(0);
+}
+
+</style>
 
 </body>
 </html>
