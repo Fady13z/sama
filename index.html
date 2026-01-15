@@ -43,6 +43,11 @@
             position:relative; min-height:100vh;
             display:flex; align-items:center; justify-content:center; text-align:center;
             padding:20px;
+            
+            position: relative;
+            z-index: 1;
+
+
         }
         .hero-video {
             position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2;
@@ -117,7 +122,8 @@
             width: 65px; height: 65px; border-radius:50%; display: flex; align-items: center; justify-content: center;
             font-size: 30px; text-decoration:none; box-shadow:0 10px 30px rgba(34,197,94,0.4); z-index:1000;
             transition: 0.3s;
-            
+                z-index: 3000;
+
         }
         .social-float {
     position: fixed;
@@ -126,8 +132,9 @@
     display: flex;
     flex-direction: column;
     gap: 15px;
-    z-index: 1000;
-        }
+    z-index: 3000; /* ← مهم */
+}
+
         .social-float a {
     width: 60px;
     height: 60px;
